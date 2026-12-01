@@ -252,13 +252,30 @@
         </div>
 
         <div class="sketch-showcase">
-          <figure class="sketch-figure">
-            <img src="assets/images/sketch-seat-architecture.jpg" alt="Croquis industriel éclaté du siège modulaire montrant vessies pneumatiques, matrice haptique voice-coil, silentblocs, bras AeroDock et treuils FOC" />
-            <figcaption>
-              <span class="mono-tag">CROQUIS D'INGÉNIERIE · VUE ÉCLATÉE ISOMÉTRIQUE</span>
-              Intégration mécanique des 4 sous-systèmes dans la coque composite STELIA Opera sans modifier l'encombrement lit plat (2 m).
-            </figcaption>
-          </figure>
+          <div class="sketch-col">
+            <figure class="sketch-figure">
+              <img id="activeSketchImg" src="assets/images/sketch-seat-architecture.jpg" alt="Croquis industriel éclaté du siège modulaire montrant vessies pneumatiques, matrice haptique voice-coil, silentblocs, bras AeroDock et treuils FOC" />
+              <figcaption>
+                <span class="mono-tag" id="activeSketchTag">PLANCHE 01 / 03 · VUE ÉCLATÉE ISOMÉTRIQUE DU SIÈGE</span>
+                <p id="activeSketchDesc">Intégration mécanique des 4 sous-systèmes dans la coque composite STELIA Opera sans modifier l'encombrement lit plat (2 m).</p>
+              </figcaption>
+            </figure>
+
+            <div class="sketch-thumbs" role="tablist" aria-label="Planches de croquis industriels">
+              <button type="button" class="sketch-thumb active" data-sketch="seat" role="tab" aria-selected="true">
+                <img src="assets/images/sketch-seat-architecture.jpg" alt="Planche 01 : Vue éclatée siège" />
+                <span><strong>01.</strong> Architecture Siège</span>
+              </button>
+              <button type="button" class="sketch-thumb" data-sketch="aerodock" role="tab" aria-selected="false">
+                <img src="assets/images/sketch-aerodock-kinematics.jpg" alt="Planche 02 : Cinématique AeroDock" />
+                <span><strong>02.</strong> Cinématique AeroDock</span>
+              </button>
+              <button type="button" class="sketch-thumb" data-sketch="footwell" role="tab" aria-selected="false">
+                <img src="assets/images/sketch-footwell-foc.jpg" alt="Planche 03 : Active Footwell et treuils FOC" />
+                <span><strong>03.</strong> Footwell &amp; FOC</span>
+              </button>
+            </div>
+          </div>
 
           <div class="subsystem-inspector">
             <div class="subsystem-tabs" role="tablist" aria-label="Sous-systèmes du socle">
@@ -647,6 +664,120 @@
             </div>
             <p class="schema-caption" id="ttlCaption">
               <strong>En phase TTL (Taxi, Take-Off, Landing) :</strong> Aucun accessoire n'est toléré dans la zone d'impact tête. Le bras AeroDock est escamoté (voyant vert PNC) et le kit est verrouillé dans la penderie ou le coffre sous ottoman certifié 16G.
+            </p>
+          </div>
+
+          <!-- Schema 3: Pantograph & FOV Geometry -->
+          <div class="schema-card">
+            <div class="schema-top">
+              <div>
+                <span class="mono-tag">SCHÉMA 03 · OPTIQUE &amp; ERGONOMIE COCKPIT</span>
+                <h3>Cinématique Pantographe &amp; Champ de Vision (FOV)</h3>
+              </div>
+              <div class="fov-readout-pill" id="fovAngleBadge">FOV : 34,6°</div>
+            </div>
+
+            <div class="fov-slider-row">
+              <label for="pantographSlider">Course du pantographe motorisé : <strong id="pantographCm">+0 cm (Pos. Cinéma)</strong></label>
+              <input id="pantographSlider" type="range" min="0" max="35" step="1" value="0" />
+            </div>
+
+            <div class="svg-scroll-wrap">
+              <svg viewBox="0 0 640 280" class="schema-svg" role="img" aria-label="Schéma optique montrant l'avancée du pantographe écran et l'élargissement du champ de vision FOV">
+                <rect x="14" y="16" width="612" height="248" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+
+                <!-- Bulkhead reference -->
+                <rect x="44" y="36" width="14" height="208" fill="#334155" />
+                <text x="51" y="256" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#475569">CLOISON</text>
+
+                <!-- Passenger Eye Datum (Top-down horizontal view) -->
+                <circle cx="540" cy="140" r="14" fill="#0A1628" />
+                <circle cx="534" cy="140" r="5" fill="#93C5FD" />
+                <text x="540" y="172" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#0A1628">ŒIL PASSAGER</text>
+
+                <!-- Dynamic FOV Cone Polygon -->
+                <polygon id="fovConePoly" points="534,140 82,66 82,214" fill="#1B75D0" fill-opacity="0.16" stroke="#1B75D0" stroke-width="1.5" stroke-dasharray="4 3" />
+
+                <!-- Pantograph Linkage & 24-27" OLED Screen (top-down) -->
+                <g id="fovScreenGroup" transform="translate(0,0)">
+                  <line x1="58" y1="120" x2="78" y2="120" stroke="#94A3B8" stroke-width="4" />
+                  <line x1="58" y1="160" x2="78" y2="160" stroke="#94A3B8" stroke-width="4" />
+                  <rect x="78" y="66" width="8" height="148" rx="2" fill="#0A1628" stroke="#D91E2A" stroke-width="1.5" />
+                  <text x="82" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#0A1628">4K OLED 120Hz</text>
+                </g>
+
+                <!-- Distance dimension line -->
+                <line id="fovDistLine" x1="86" y1="230" x2="534" y2="230" stroke="#0A1628" stroke-width="1.2" />
+                <text id="fovDistText" x="310" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#0A1628">Distance œil–écran : 85 cm · FOV horizontal : 34,6°</text>
+              </svg>
+            </div>
+            <p class="schema-caption" id="fovCaption">
+              <strong>Position nominale (+0 cm) :</strong> À 85 cm de l'œil, la dalle 4K OLED offre un confort cinéma (~35°). En avançant de +32 cm via le pantographe, le champ de vision dépasse <strong>52°</strong> — indispensable pour lire les points de corde en Sim Racing ou le HUD en approche.
+            </p>
+          </div>
+
+          <!-- Schema 4: Vibro-Acoustic Decoupling & FOC Curves -->
+          <div class="schema-card">
+            <div class="schema-top">
+              <div>
+                <span class="mono-tag">SCHÉMA 04 · COUPE STRUCTURE &amp; MOTEURS FOC</span>
+                <h3>Découplage Plancher (-20 dB) &amp; Profils Treuils FOC</h3>
+              </div>
+              <div class="pill-switch" role="group" aria-label="Profil moteur FOC">
+                <button type="button" class="foc-btn active" data-foc="concentric">Concentrique</button>
+                <button type="button" class="foc-btn" data-foc="eccentric">Excentrique</button>
+                <button type="button" class="foc-btn" data-foc="isometric">Isométrique</button>
+              </div>
+            </div>
+
+            <div class="svg-scroll-wrap">
+              <svg viewBox="0 0 640 280" class="schema-svg" role="img" aria-label="Coupe technique du découplage vibro-acoustique du baquet et courbe de force des moteurs FOC">
+                <rect x="14" y="16" width="612" height="248" rx="8" fill="#0A1628" />
+
+                <!-- Left half: Seat Cross-Section Stack -->
+                <text x="32" y="42" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#93C5FD">COUPE BAQUET &amp; ISOLATION</text>
+                <rect x="32" y="58" width="236" height="32" rx="4" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1" />
+                <text x="150" y="78" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#FFFFFF">1. Vessies pneumatiques (Confort)</text>
+
+                <rect x="32" y="96" width="236" height="36" rx="4" fill="#17253B" stroke="#1B75D0" stroke-width="1.2" />
+                <text x="150" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#DBEAFE">2. Matrice 6–8 Voice-Coil / LRA</text>
+
+                <rect x="32" y="138" width="236" height="34" rx="4" fill="#3F1D28" stroke="#D91E2A" stroke-width="1.2" />
+                <text x="150" y="159" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#FECACA">3. Transducteur Bass-Shaker (15–100 Hz)</text>
+
+                <!-- Elastomer Silentblocs -->
+                <rect x="52" y="180" width="48" height="22" rx="3" fill="#10B981" />
+                <rect x="200" y="180" width="48" height="22" rx="3" fill="#10B981" />
+                <text x="150" y="195" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#6EE7B7">SILENTBLOCS &gt; 20 dB</text>
+
+                <!-- Aircraft Carbon Floor -->
+                <rect x="32" y="210" width="236" height="22" rx="3" fill="#334155" />
+                <text x="150" y="225" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#CBD5E1">PLANCHER CARBONE A350 (0 dB fuite)</text>
+
+                <!-- Divider -->
+                <line x1="292" y1="32" x2="292" y2="244" stroke="rgba(255,255,255,0.14)" />
+
+                <!-- Right half: FOC Motor Force Curve -->
+                <text x="312" y="42" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#93C5FD">LOI D'EFFORT TREUILS FOC (2 × 20 KG)</text>
+                <rect x="312" y="58" width="292" height="156" rx="4" fill="#060E1A" stroke="rgba(255,255,255,0.16)" />
+                <!-- Grid lines -->
+                <line x1="312" y1="136" x2="604" y2="136" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <line x1="312" y1="97" x2="604" y2="97" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <line x1="312" y1="175" x2="604" y2="175" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+
+                <!-- Axis labels -->
+                <text x="318" y="72" font-family="IBM Plex Mono, monospace" font-size="8" fill="#94A3B8">40 kg max</text>
+                <text x="318" y="132" font-family="IBM Plex Mono, monospace" font-size="8" fill="#94A3B8">20 kg</text>
+                <text x="536" y="206" font-family="IBM Plex Mono, monospace" font-size="8" fill="#94A3B8">Cycle (s)</text>
+
+                <!-- Dynamic FOC Curve Path -->
+                <path id="focCurvePath" d="M324,185 C370,185 385,98 440,98 C495,98 510,165 592,165" fill="none" stroke="#10B981" stroke-width="3" />
+                <path id="focReturnPath" d="M324,185 L592,185" fill="none" stroke="#1B75D0" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6" />
+                <text id="focCurveTitle" x="312" y="236" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#6EE7B7">CONCENTRIQUE : Charge constante au tirage (1–40 kg)</text>
+              </svg>
+            </div>
+            <p class="schema-caption" id="focCaption">
+              <strong>Mode Concentrique :</strong> Les deux treuils FOC appliquent une résistance électromagnétique régulée au kilo près lors de la phase de traction, avec relâchement fluide au retour (idéal tirage horizontal et prévention TVP).
             </p>
           </div>
         </div>

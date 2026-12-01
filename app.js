@@ -191,7 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ife: "Coaching biomécanique temps réel à l'écran : mesure de force symétrique, répétitions et courbes d'effort."
     },
     xr: {
-      img: "assets/images/executive-xr-suite.jpg",
+      img: "assets/images/xr-spatial-suite.jpg",
       partner: "BYOD / SPATIAL COMPUTING · STARLINK",
       price: "90 – 130 € / vol",
       category: "04 · GAMING AAA & RÉALITÉ MIXTE",
@@ -241,7 +241,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ife: "Mode BYOD instantané : l'IFE cède la priorité vidéo au Mac/PC du passager en 1 clic sur la console latérale."
     },
     wellness: {
-      img: "assets/images/digital-gym-wellness.jpg",
+      img: "assets/images/wellness-4dx-suite.jpg",
       partner: "CONFORT NATIF · CHRONOBIOLOGIE",
       price: "80 – 120 € / vol",
       category: "06 · BIEN-ÊTRE & CINÉMA 4DX",
@@ -467,6 +467,141 @@ document.addEventListener("DOMContentLoaded", () => {
         ttlCaption.innerHTML =
           "<strong>En croisière (&gt; 10 000 ft) :</strong> Le passager clipse son volant ou throttle en moins de 30 secondes (LED verte). Avant la descente, le voyant PNC vérifie la rétraction complète et le rangement."
       }
+    });
+  });
+
+  // 6b. 3-Plate Industrial Sketchbook Switcher
+  const SKETCHES = {
+    seat: {
+      img: "assets/images/sketch-seat-architecture.jpg",
+      tag: "PLANCHE 01 / 03 · VUE ÉCLATÉE ISOMÉTRIQUE DU SIÈGE",
+      desc: "Intégration mécanique des 4 sous-systèmes dans la coque composite STELIA Opera sans modifier l'encombrement lit plat (2 m)."
+    },
+    aerodock: {
+      img: "assets/images/sketch-aerodock-kinematics.jpg",
+      tag: "PLANCHE 02 / 03 · CINÉMATIQUE AERODOCK & BAÏONNETTE 140 W",
+      desc: "Séquence de déploiement du bras articulé (1→4), bague de verrouillage quart-de-tour, broches pogo magnétiques PD 3.1 et capteur Hall TTL."
+    },
+    footwell: {
+      img: "assets/images/sketch-footwell-foc.jpg",
+      tag: "PLANCHE 03 / 03 · ACTIVE FOOTWELL & DOUBLE TREUIL FOC",
+      desc: "Rails aluminium indexés (1m55–1m95), pédalier pliable à capteurs Hall avec amortisseurs élastomères et double treuil électromagnétique 2 × 20 kg."
+    }
+  };
+
+  const sketchThumbs = document.querySelectorAll(".sketch-thumb");
+  const activeSketchImg = document.getElementById("activeSketchImg");
+  const activeSketchTag = document.getElementById("activeSketchTag");
+  const activeSketchDesc = document.getElementById("activeSketchDesc");
+
+  sketchThumbs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const sk = SKETCHES[btn.dataset.sketch];
+      if (!sk) return;
+      sketchThumbs.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      activeSketchImg.src = sk.img;
+      activeSketchImg.alt = sk.tag;
+      activeSketchTag.textContent = sk.tag;
+      activeSketchDesc.textContent = sk.desc;
+    });
+  });
+
+  // 6c. Schema 03: Pantograph & Optical FOV Calculator
+  const pantographSlider = document.getElementById("pantographSlider");
+  const pantographCm = document.getElementById("pantographCm");
+  const fovAngleBadge = document.getElementById("fovAngleBadge");
+  const fovConePoly = document.getElementById("fovConePoly");
+  const fovScreenGroup = document.getElementById("fovScreenGroup");
+  const fovDistLine = document.getElementById("fovDistLine");
+  const fovDistText = document.getElementById("fovDistText");
+  const fovCaption = document.getElementById("fovCaption");
+
+  function updateFov() {
+    if (!pantographSlider) return;
+    const ext = Number(pantographSlider.value); // 0 to 35 cm
+    const distCm = 85 - ext; // 85 cm down to 50 cm
+    const screenWidthCm = 53; // ~24" 16:9 width
+    const fovRad = 2 * Math.atan(screenWidthCm / (2 * distCm));
+    const fovDeg = ((fovRad * 180) / Math.PI).toFixed(1).replace(".", ",");
+
+    const pxShift = ext * 5.2; // up to 182 px shift toward eye
+    const screenX = 82 + pxShift;
+
+    pantographCm.textContent =
+      ext === 0
+        ? "+0 cm (Pos. Cinéma)"
+        : ext >= 25
+        ? `+${ext} cm (Mode Cockpit)`
+        : `+${ext} cm`;
+    fovAngleBadge.textContent = `FOV : ${fovDeg}°`;
+    fovScreenGroup.setAttribute("transform", `translate(${pxShift}, 0)`);
+    fovConePoly.setAttribute("points", `534,140 ${screenX},66 ${screenX},214`);
+    fovDistLine.setAttribute("x1", String(screenX + 4));
+    fovDistText.textContent = `Distance œil–écran : ${distCm} cm · FOV horizontal : ${fovDeg}°`;
+
+    if (ext >= 25) {
+      fovCaption.innerHTML =
+        `<strong>Mode Simulation (+${ext} cm) :</strong> À ${distCm} cm de l'œil, le champ de vision atteint <strong>${fovDeg}°</strong> — un angle immersif conforme aux standards Sim Racing / Flight Sim pour juger les freinages et le plan d'approche.`;
+    } else {
+      fovCaption.innerHTML =
+        `<strong>Position intermédiaire (+${ext} cm) :</strong> À ${distCm} cm de l'œil, la dalle 4K OLED offre un FOV de <strong>${fovDeg}°</strong>. Poussez le curseur vers +30 cm pour passer en configuration cockpit immersif.`;
+    }
+  }
+
+  if (pantographSlider) {
+    pantographSlider.addEventListener("input", updateFov);
+    updateFov();
+  }
+
+  // 6d. Schema 04: FOC Motor Force Profiles
+  const FOC_PROFILES = {
+    concentric: {
+      path: "M324,185 C370,185 385,98 440,98 C495,98 510,165 592,165",
+      ret: "M324,185 L592,185",
+      color: "#10B981",
+      title: "CONCENTRIQUE : Charge constante au tirage (1–40 kg)",
+      caption:
+        "<strong>Mode Concentrique :</strong> Les deux treuils FOC appliquent une résistance électromagnétique régulée au kilo près lors de la phase de traction, avec relâchement fluide au retour (idéal tirage horizontal et prévention TVP)."
+    },
+    eccentric: {
+      path: "M324,175 C365,175 390,122 440,122 C485,122 505,72 550,72 C572,72 582,175 592,175",
+      ret: "M324,122 L592,122",
+      color: "#D91E2A",
+      title: "EXCENTRIQUE : Surcharge contrôlée au freinage (+25 %)",
+      caption:
+        "<strong>Mode Excentrique :</strong> Le moteur FOC augmente automatiquement le couple résistant durant la phase de retour lent, optimisant le recrutement musculaire sans aucune inertie ni choc en cabine."
+    },
+    isometric: {
+      path: "M324,185 L368,94 L548,94 L592,185",
+      ret: "M324,94 L592,94",
+      color: "#1B75D0",
+      title: "ISOMÉTRIQUE : Maintien statique sans mouvement (0 sueur)",
+      caption:
+        "<strong>Mode Isométrique :</strong> Le câble bloque la position à la force cible (ex. gainage ou leg press statique), permettant un travail profond en cabine Business avec un niveau de sudation minimal."
+    }
+  };
+
+  const focBtns = document.querySelectorAll(".foc-btn");
+  const focCurvePath = document.getElementById("focCurvePath");
+  const focReturnPath = document.getElementById("focReturnPath");
+  const focCurveTitle = document.getElementById("focCurveTitle");
+  const focCaption = document.getElementById("focCaption");
+
+  focBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = FOC_PROFILES[btn.dataset.foc];
+      if (!p) return;
+      focBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      focCurvePath.setAttribute("d", p.path);
+      focCurvePath.setAttribute("stroke", p.color);
+      focReturnPath.setAttribute("d", p.ret);
+      focCurveTitle.setAttribute("fill", p.color);
+      focCurveTitle.textContent = p.title;
+      focCaption.innerHTML = p.caption;
     });
   });
 
