@@ -355,6 +355,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const netBreakerTitle = document.getElementById("netBreakerTitle");
   const netBreakerSub1 = document.getElementById("netBreakerSub1");
   const netBreakerSub2 = document.getElementById("netBreakerSub2");
+  const melSwitchArm = document.getElementById("melSwitchArm");
   const netHapticSub = document.getElementById("netHapticSub");
   const netFooterStatus = document.getElementById("netFooterStatus");
   const netCaption = document.getElementById("netCaption");
@@ -367,13 +368,15 @@ document.addEventListener("DOMContentLoaded", () => {
       boxStroke: "#10B981",
       titleColor: "#065F46",
       subColor: "#047857",
-      title: "RELAIS ISOLATION ACTIF",
+      switchOpen: false,
+      title: "RELAIS ISOLATION FERMÉ",
       sub1: "Siège lit plat indépendant",
       sub2: "Zéro impact MEL (No-Go)",
       haptic: "25–45 W · 15–100 Hz",
-      footer: "STATUT : CROISIÈRE FL390 · Canaux nominaux · Casque actif",
+      footer: "CROISIÈRE FL390 · Tous canaux nominaux · Casque audio actif",
+      footerColor: "#10B981",
       caption:
-        "<strong>En croisière :</strong> Les lames GPU en soute calculent la simulation à < 5 ms. Des supercondensateurs certifiés absorbent les pics de couple du moteur Direct Drive sans jamais recourir aux batteries Lithium-ion."
+        "<strong>En croisière :</strong> Les lames GPU en soute calculent la simulation à &lt; 5 ms. Des supercondensateurs certifiés absorbent les pics de couple du moteur Direct Drive sans jamais recourir aux batteries Lithium-ion."
     },
     night: {
       fiber: "#1B75D0",
@@ -382,13 +385,15 @@ document.addEventListener("DOMContentLoaded", () => {
       boxStroke: "#1B75D0",
       titleColor: "#1E3A8A",
       subColor: "#1D4ED8",
+      switchOpen: false,
       title: "MODE NUIT PNC ACTIVÉ",
       sub1: "Haptique plafonnée (-6 dB)",
-      sub2: "Casque audio obligatoire",
+      sub2: "Casque Focal obligatoire",
       haptic: "Plafond 15 W · Silencieux",
-      footer: "STATUT : VOL DE NUIT · Plafonnement acoustique cabine actif",
+      footer: "VOL DE NUIT · Plafonnement acoustique cabine Business actif",
+      footerColor: "#93C5FD",
       caption:
-        "<strong>En Mode Nuit PNC :</strong> L'équipage peut activer d'un clic le profil nocturne depuis le panneau cabine : l'intensité haptique est bridée, les pédales reposent sur butées silicone et le casque audio est requis."
+        "<strong>En Mode Nuit PNC :</strong> L'équipage peut activer d'un clic le profil nocturne depuis le panneau cabine : l'intensité haptique est bridée, les pédales reposent sur butées silicone et le casque audio fermé est requis."
     },
     mel: {
       fiber: "#94A3B8",
@@ -397,13 +402,15 @@ document.addEventListener("DOMContentLoaded", () => {
       boxStroke: "#D91E2A",
       titleColor: "#991B1B",
       subColor: "#B91C1C",
-      title: "MODULE ISOLÉ (COUPÉ)",
+      switchOpen: true,
+      title: "RELAIS OUVERT (ISOLÉ)",
       sub1: "Fauteuil lit plat 100 % OK",
       sub2: "Suite vendable · Zéro No-Go",
       haptic: "0 W (Bus secondaire coupé)",
-      footer: "STATUT : DÉFAUT ISOLÉ · Départ avion sans restriction MEL",
+      footer: "DÉFAUT ISOLÉ MEL · Avion dispatchable sans restriction",
+      footerColor: "#FCA5A5",
       caption:
-        "<strong>En cas de panne modulaire (MEL) :</strong> L'isolation électrique totale sépare le socle AeroDock/haptique du mécanisme principal du siège. Une panne du simulateur ne rend jamais le fauteuil INOP ni ne bloque la vente du billet."
+        "<strong>En cas de panne modulaire (MEL) :</strong> Le contacteur galvanique s'ouvre physiquement, isolant le socle AeroDock/haptique du mécanisme principal du siège. Une panne du simulateur ne rend jamais le fauteuil INOP."
     }
   };
 
@@ -422,8 +429,14 @@ document.addEventListener("DOMContentLoaded", () => {
       netBreakerTitle.textContent = s.title;
       netBreakerSub1.textContent = s.sub1;
       netBreakerSub2.textContent = s.sub2;
+      if (melSwitchArm) {
+        melSwitchArm.setAttribute("x2", s.switchOpen ? "346" : "354");
+        melSwitchArm.setAttribute("y2", s.switchOpen ? "75" : "92");
+        melSwitchArm.setAttribute("stroke", s.switchOpen ? "#D91E2A" : s.titleColor);
+      }
       netHapticSub.textContent = s.haptic;
       netFooterStatus.textContent = s.footer;
+      netFooterStatus.setAttribute("fill", s.footerColor);
       netCaption.innerHTML = s.caption;
     });
   });
@@ -462,10 +475,10 @@ document.addEventListener("DOMContentLoaded", () => {
         ttlLockerText.textContent = "EN UTILISATION";
         ttlLockerText.setAttribute("fill", "#93C5FD");
         ttlStatusBar.textContent =
-          "PHASE CROISIÈRE (> FL100) : AERODOCK ALIMENTÉ 140W · RETRACTATION < 30 S AVANT DESCENTE";
+          "PHASE CROISIÈRE (> FL100) : AERODOCK ALIMENTÉ 140W · RÉTRACTATION < 30 S";
         ttlStatusBar.setAttribute("fill", "#93C5FD");
         ttlCaption.innerHTML =
-          "<strong>En croisière (&gt; 10 000 ft) :</strong> Le passager clipse son volant ou throttle en moins de 30 secondes (LED verte). Avant la descente, le voyant PNC vérifie la rétraction complète et le rangement."
+          "<strong>En croisière (&gt; 10 000 ft) :</strong> Le passager clipse son volant ou throttle en moins de 30 secondes (LED verte). Avant la descente, le voyant PNC vérifie la rétraction complète et le rangement.";
       }
     });
   });
@@ -510,12 +523,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 6c. Schema 03: Pantograph & Optical FOV Calculator
+  // 6c. Schema 03: Pantograph & Optical FOV Calculator + 4-Bar Linkage
   const pantographSlider = document.getElementById("pantographSlider");
   const pantographCm = document.getElementById("pantographCm");
   const fovAngleBadge = document.getElementById("fovAngleBadge");
   const fovConePoly = document.getElementById("fovConePoly");
   const fovScreenGroup = document.getElementById("fovScreenGroup");
+  const fovArmTop = document.getElementById("fovArmTop");
+  const fovArmBot = document.getElementById("fovArmBot");
+  const fovArmCross = document.getElementById("fovArmCross");
   const fovDistLine = document.getElementById("fovDistLine");
   const fovDistText = document.getElementById("fovDistText");
   const fovCaption = document.getElementById("fovCaption");
@@ -526,7 +542,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const distCm = 85 - ext; // 85 cm down to 50 cm
     const screenWidthCm = 53; // ~24" 16:9 width
     const fovRad = 2 * Math.atan(screenWidthCm / (2 * distCm));
-    const fovDeg = ((fovRad * 180) / Math.PI).toFixed(1).replace(".", ",");
+    const fovDegNum = (fovRad * 180) / Math.PI;
+    const fovDeg = fovDegNum.toFixed(1).replace(".", ",");
+    const ppd = Math.round(3840 / fovDegNum);
 
     const pxShift = ext * 5.2; // up to 182 px shift toward eye
     const screenX = 82 + pxShift;
@@ -539,16 +557,21 @@ document.addEventListener("DOMContentLoaded", () => {
         : `+${ext} cm`;
     fovAngleBadge.textContent = `FOV : ${fovDeg}°`;
     fovScreenGroup.setAttribute("transform", `translate(${pxShift}, 0)`);
-    fovConePoly.setAttribute("points", `534,140 ${screenX},66 ${screenX},214`);
-    fovDistLine.setAttribute("x1", String(screenX + 4));
-    fovDistText.textContent = `Distance œil–écran : ${distCm} cm · FOV horizontal : ${fovDeg}°`;
+    if (fovArmTop && fovArmBot && fovArmCross) {
+      fovArmTop.setAttribute("x2", String(screenX - 4));
+      fovArmBot.setAttribute("x2", String(screenX - 4));
+      fovArmCross.setAttribute("x2", String(screenX - 4));
+    }
+    fovConePoly.setAttribute("points", `532,132 ${screenX},58 ${screenX},206`);
+    fovDistLine.setAttribute("x1", String(screenX + 8));
+    fovDistText.textContent = `D = ${distCm} cm · FOV = ${fovDeg}° · ${ppd} PPD (4K)`;
 
     if (ext >= 25) {
       fovCaption.innerHTML =
-        `<strong>Mode Simulation (+${ext} cm) :</strong> À ${distCm} cm de l'œil, le champ de vision atteint <strong>${fovDeg}°</strong> — un angle immersif conforme aux standards Sim Racing / Flight Sim pour juger les freinages et le plan d'approche.`;
+        `<strong>Mode Simulation (+${ext} cm) :</strong> À ${distCm} cm de l'œil, le champ de vision atteint <strong>${fovDeg}°</strong> (${ppd} pixels/degré sur dalle 4K) — un angle immersif conforme aux standards Sim Racing / Flight Sim.`;
     } else {
       fovCaption.innerHTML =
-        `<strong>Position intermédiaire (+${ext} cm) :</strong> À ${distCm} cm de l'œil, la dalle 4K OLED offre un FOV de <strong>${fovDeg}°</strong>. Poussez le curseur vers +30 cm pour passer en configuration cockpit immersif.`;
+        `<strong>Position (+${ext} cm) :</strong> À ${distCm} cm de l'œil, la dalle 4K OLED offre un FOV de <strong>${fovDeg}°</strong> (${ppd} PPD). Poussez le curseur vers +30 cm pour passer en configuration cockpit immersif.`;
     }
   }
 
@@ -557,27 +580,30 @@ document.addEventListener("DOMContentLoaded", () => {
     updateFov();
   }
 
-  // 6d. Schema 04: FOC Motor Force Profiles
+  // 6d. Schema 04: FOC Motor Force Profiles (Updated Oscilloscope Coordinates)
   const FOC_PROFILES = {
     concentric: {
-      path: "M324,185 C370,185 385,98 440,98 C495,98 510,165 592,165",
-      ret: "M324,185 L592,185",
+      path: "M332,206 C382,206 398,108 456,108 C514,108 532,184 622,184",
+      area: "M332,206 C382,206 398,108 456,108 C514,108 532,184 622,184 L622,206 Z",
+      ret: "M332,206 L622,206",
       color: "#10B981",
-      title: "CONCENTRIQUE : Charge constante au tirage (1–40 kg)",
+      title: "CONCENTRIQUE : Charge régulée au tirage (1–40 kg)",
       caption:
         "<strong>Mode Concentrique :</strong> Les deux treuils FOC appliquent une résistance électromagnétique régulée au kilo près lors de la phase de traction, avec relâchement fluide au retour (idéal tirage horizontal et prévention TVP)."
     },
     eccentric: {
-      path: "M324,175 C365,175 390,122 440,122 C485,122 505,72 550,72 C572,72 582,175 592,175",
-      ret: "M324,122 L592,122",
+      path: "M332,196 C375,196 400,136 456,136 C508,136 530,74 582,74 C602,74 612,196 622,196",
+      area: "M332,196 C375,196 400,136 456,136 C508,136 530,74 582,74 C602,74 612,196 622,196 L622,206 L332,206 Z",
+      ret: "M332,136 L622,136",
       color: "#D91E2A",
-      title: "EXCENTRIQUE : Surcharge contrôlée au freinage (+25 %)",
+      title: "EXCENTRIQUE : Surcharge contrôlée au retour (+25 %)",
       caption:
         "<strong>Mode Excentrique :</strong> Le moteur FOC augmente automatiquement le couple résistant durant la phase de retour lent, optimisant le recrutement musculaire sans aucune inertie ni choc en cabine."
     },
     isometric: {
-      path: "M324,185 L368,94 L548,94 L592,185",
-      ret: "M324,94 L592,94",
+      path: "M332,206 L378,98 L576,98 L622,206",
+      area: "M332,206 L378,98 L576,98 L622,206 Z",
+      ret: "M332,98 L622,98",
       color: "#1B75D0",
       title: "ISOMÉTRIQUE : Maintien statique sans mouvement (0 sueur)",
       caption:
@@ -586,6 +612,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const focBtns = document.querySelectorAll(".foc-btn");
+  const focAreaPath = document.getElementById("focAreaPath");
   const focCurvePath = document.getElementById("focCurvePath");
   const focReturnPath = document.getElementById("focReturnPath");
   const focCurveTitle = document.getElementById("focCurveTitle");
@@ -596,6 +623,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const p = FOC_PROFILES[btn.dataset.foc];
       if (!p) return;
       focBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      if (focAreaPath) {
+        focAreaPath.setAttribute("d", p.area);
+        focAreaPath.setAttribute("fill", p.color);
+      }
       focCurvePath.setAttribute("d", p.path);
       focCurvePath.setAttribute("stroke", p.color);
       focReturnPath.setAttribute("d", p.ret);
