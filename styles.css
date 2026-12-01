@@ -144,13 +144,14 @@ a {
   color: var(--ink-500);
   padding-left: 0.65rem;
   border-left: 1px solid var(--border-light);
+  white-space: nowrap;
 }
 
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  font-size: 0.85rem;
+  gap: 1.25rem;
+  font-size: 0.84rem;
   font-weight: 500;
   color: var(--ink-700);
 }
@@ -158,6 +159,7 @@ a {
 .main-nav a {
   padding: 0.3rem 0;
   border-bottom: 1.5px solid transparent;
+  white-space: nowrap;
   transition: color 0.18s ease, border-color 0.18s ease;
 }
 
@@ -1163,6 +1165,112 @@ a {
   color: var(--ink-900);
 }
 
+/* SECTION 6: FRENCH ECOSYSTEM & MARKETING */
+.partners-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.partner-card {
+  background: var(--paper-50);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.partner-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--navy-900);
+}
+
+.partner-logo-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.partner-svg {
+  height: 36px;
+  width: auto;
+  align-self: flex-start;
+}
+
+.partner-card h3 {
+  margin: 0.15rem 0 0;
+  font-size: 1.05rem;
+  color: var(--navy-900);
+}
+
+.partner-card p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--ink-700);
+}
+
+.marketing-strip {
+  background: var(--navy-900);
+  color: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+}
+
+.marketing-header {
+  margin-bottom: 1.35rem;
+}
+
+.marketing-header .mono-tag {
+  color: var(--alpine-light);
+}
+
+.marketing-header h3 {
+  margin: 0.3rem 0 0;
+  font-size: 1.28rem;
+}
+
+.marketing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.1rem;
+}
+
+.mkt-item {
+  background: var(--navy-800);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-sm);
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.mkt-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #fca5a5;
+}
+
+.mkt-item h4 {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.mkt-item p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
 /* SECTION 6: TABLE, ROI & ROADMAP */
 .table-card {
   background: var(--navy-800);
@@ -1423,7 +1531,9 @@ a {
 
   .pillars-grid,
   .locks-grid,
-  .roadmap-grid {
+  .roadmap-grid,
+  .partners-grid,
+  .marketing-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1449,6 +1559,8 @@ a {
   .pillars-grid,
   .locks-grid,
   .roadmap-grid,
+  .partners-grid,
+  .marketing-grid,
   .subsystem-tabs,
   .aerodock-split {
     grid-template-columns: 1fr;
