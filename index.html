@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air France × Alpine — Seat-as-a-Platform | Dossier d'Ingénierie Cabine</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='10' height='32' fill='%230a1628'/%3E%3Crect x='10' width='12' height='32' fill='%23ffffff'/%3E%3Crect x='22' width='10' height='32' fill='%23d91e2a'/%3E%3C/svg%3E" />
+  <meta name="description" content="Étude d'ingénierie, de certification EASA CS-25 et de viabilité économique : transformer la suite Business Air France (A350-900 / B777-300ER) en plateforme modulaire Sim Racing, Flight Sim, Digital Gym et Executive Studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="#top" class="brand-mark" aria-label="Accueil Dossier Seat-as-a-Platform">
+        <span class="brand-tricolor" aria-hidden="true">
+          <span class="tri-blue"></span>
+          <span class="tri-white"></span>
+          <span class="tri-red"></span>
+        </span>
+        <span class="brand-text">
+          <strong>AIR FRANCE</strong>
+          <span class="brand-sep">×</span>
+          <span>ALPINE LAB</span>
+        </span>
+        <span class="brand-code">A350-900 // SAAP-2026</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#contexte">Contexte</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#configurateur">Mockup 6-en-1</a>
+        <a href="#schemas">Schémas</a>
+        <a href="#certification">Certification 16G</a>
+        <a href="#roi">ROI &amp; Feuille de route</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Ouvrir le menu">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#contexte">01. Contexte 2026</a>
+      <a href="#architecture">02. Architecture &amp; Croquis</a>
+      <a href="#configurateur">03. Mockup 6-en-1</a>
+      <a href="#schemas">04. Schémas Techniques</a>
+      <a href="#certification">05. Verrous &amp; Certification 16G</a>
+      <a href="#roi">06. Feuille de route &amp; ROI</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid container">
+        <div class="hero-copy">
+          <p class="eyebrow">ÉTUDE D'INGÉNIERIE CABINE &amp; CERTIFICATION · FLOTTE LONG-COURRIER</p>
+          <h1>
+            Le Siège Plateforme.<br />
+            <em>L'art du voyage devient modulaire.</em>
+          </h1>
+          <p class="hero-lead">
+            Comment transformer les 8 suites Business bulkhead des Airbus A350-900 et Boeing 777-300ER d'Air France en un châssis universel léger capable de basculer en 30 secondes entre suite nuit, simulateur Alpine F1, cockpit Airbus A350, salle de sport FOC et station double écran.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#configurateur" class="btn btn-primary">Explorer le Mockup 6-en-1</a>
+            <a href="#architecture" class="btn btn-ghost">Voir les croquis &amp; schémas</a>
+          </div>
+
+          <dl class="hero-telemetry">
+            <div>
+              <dt>Surpoids socle fixe</dt>
+              <dd>+3,5 <small>kg / suite</small></dd>
+            </div>
+            <div>
+              <dt>Bus Blind-Mate</dt>
+              <dd>140 <small>W PD 3.1 EPR</small></dd>
+            </div>
+            <div>
+              <dt>Edge Server soute</dt>
+              <dd>&lt; 5 <small>ms latence</small></dd>
+            </div>
+            <div>
+              <dt>Enveloppe Crash</dt>
+              <dd>16G <small>CS-25.562</small></dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-visual">
+          <div class="frame-card">
+            <img src="assets/images/hero-sim-suite.jpg" alt="Suite Business Air France A350-900 en configuration Sim Racing Alpine avec volant Direct Drive sur AeroDock et écran 4K avancé" />
+            <div class="frame-caption">
+              <span class="mono-tag">FIG. 01 · RENDU CONCEPTUEL</span>
+              <p>Suite Bulkhead A350 (STELIA Opera WB) en mode <strong>Sim Racing Air France × Alpine</strong> — volant Direct Drive sans ventilateur sur bras AeroDock, zéro câble apparent, pédalier sur ottoman ouvert.</p>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 01. CONTEXTE 2026 -->
+    <section class="section section-paper" id="contexte">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">01 / CONTEXTE STRATÉGIQUE 2026</span>
+          <h2>Pourquoi la fenêtre d'opportunité est ouverte maintenant</h2>
+          <p class="section-intro">
+            Trois ruptures industrielles convergent pour rendre crédible le concept de <em>Seat-as-a-Platform</em> là où il aurait été irréaliste il y a cinq ans.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-index mono-tag">01 · BASE MATÉRIELLE</span>
+            <h3>Un cocon déjà prêt sur A350 &amp; 777-300ER</h3>
+            <p>
+              Sur les Airbus A350-900 (48 suites Business <strong>STELIA Opera WB</strong> en 1-2-1 avec portes coulissantes et écrans 20" 4K) comme sur les Boeing 777-300ER rétrofités « 3F », Air France dispose déjà de l'intimité, de l'USB-C 60 W et surtout de <strong>8 suites bulkhead</strong> remplaçant le puits à pieds étroit par un large ottoman et une penderie individuelle.
+            </p>
+            <div class="pillar-stat">
+              <span>8 suites cibles / avion</span>
+              <span>Penderie certifiée TTL</span>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-index mono-tag">02 · CONNECTIVITÉ</span>
+            <h3>Le verrou du débit levé par Starlink</h3>
+            <p>
+              Le déploiement massif du Wi-Fi très haut débit <strong>Starlink gratuit</strong> pour les membres Flying Blue (visant la quasi-totalité de la flotte fin 2026) rend enfin exploitables le cloud gaming, les sessions multijoueurs à faible latence en vol et la télémétrie aéronautique synchronisée en temps réel.
+            </p>
+            <div class="pillar-stat">
+              <span>Bas débit → Très haut débit</span>
+              <span>Réseau cabine &lt; 5 ms</span>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-index mono-tag">03 · MODÈLE ÉCONOMIQUE</span>
+            <h3>La Business « à la carte » validée</h3>
+            <p>
+              Avec sa cabine <em>Allegris</em>, Lufthansa a prouvé que la clientèle premium accepte la Business dégroupée (5 typologies, options payantes de <strong>185 $ à 650 $</strong> par vol). Passer d'une personnalisation purement spatiale à une personnalisation expérientielle est l'étape logique suivante.
+            </p>
+            <div class="pillar-stat">
+              <span>Benchmark : 185 $ – 650 $</span>
+              <span>Cible AF : 60 € – 250 €</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- CABIN PLAN SCHEMATIC -->
+        <div class="cabin-schematic-box">
+          <div class="schematic-head">
+            <div>
+              <span class="mono-tag">SCHÉMA CABINE · AIRBUS A350-900 (48 SUITES 1-2-1)</span>
+              <h3>Stratégie d'implantation ciblée : les 8 Suites Bulkhead (Rangs 1 &amp; 10)</h3>
+            </div>
+            <div class="legend-inline">
+              <span><i class="dot dot-target"></i> 8 Suites Bulkhead équipées (Socle +3,5 kg)</span>
+              <span><i class="dot dot-std"></i> 40 Suites Business standard</span>
+            </div>
+          </div>
+
+          <div class="svg-scroll-wrap">
+            <svg viewBox="0 0 980 265" class="cabin-svg" role="img" aria-label="Plan cabine Business A350-900 montrant les 8 suites bulkhead aux rangées 1 et 10">
+              <!-- Fuselage outline -->
+              <rect x="16" y="18" width="948" height="228" rx="44" fill="#F2F4F8" stroke="#0A1628" stroke-width="2" />
+              <line x1="16" y1="74" x2="964" y2="74" stroke="#CBD5E1" stroke-dasharray="4 4" />
+              <line x1="16" y1="190" x2="964" y2="190" stroke="#CBD5E1" stroke-dasharray="4 4" />
+              <!-- Galley / Door divider -->
+              <rect x="468" y="20" width="44" height="224" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1" />
+              <text x="490" y="136" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569" transform="rotate(-90 490 136)">GALLEY / PORTES 2</text>
+
+              <!-- Cabin labels -->
+              <text x="45" y="136" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#0A1628">AVANT</text>
+              <text x="920" y="136" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#0A1628">VERS ECO</text>
+
+              <!-- Row 1 Bulkheads (Front Cabin) -->
+              <g class="cabin-row-bulkhead" data-suite="R1">
+                <rect x="86" y="28" width="54" height="38" rx="6" fill="#0A1628" stroke="#D91E2A" stroke-width="2" />
+                <rect x="86" y="84" width="54" height="38" rx="6" fill="#0A1628" stroke="#D91E2A" stroke-width="2" />
+                <rect x="86" y="142" width="54" height="38" rx="6" fill="#0A1628" stroke="#D91E2A" stroke-width="2" />
+                <rect x="86" y="198" width="54" height="38" rx="6" fill="#0A1628" stroke="#D91E2A" stroke-width="2" />
+                <text x="113" y="51" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#FFFFFF">1A</text>
+                <text x="113" y="107" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#FFFFFF">1E</text>
+                <text x="113" y="165" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#FFFFFF">1F</text>
+                <text x="113" y="221" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#FFFFFF">1L</text>
+              </g>
+
+              <!-- Standard rows front cabin (Rows 2-7 = 5 cols shown cleanly) -->
+              <g fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2">
+                <!-- Col 2 -->
+                <rect x="152" y="28" width="48" height="38" rx="5" /><rect x="152" y="84" width="48" height="38" rx="5" /><rect x="152" y="142" width="48" height="38" rx="5" /><rect x="152" y="198" width="48" height="38" rx="5" />
+                <!-- Col 3 -->
+                <rect x="210" y="28" width="48" height="38" rx="5" /><rect x="210" y="84" width="48" height="38" rx="5" /><rect x="210" y="142" width="48" height="38" rx="5" /><rect x="210" y="198" width="48" height="38" rx="5" />
+                <!-- Col 4 -->
+                <rect x="268" y="28" width="48" height="38" rx="5" /><rect x="268" y="84" width="48" height="38" rx="5" /><rect x="268" y="142" width="48" height="38" rx="5" /><rect x="268" y="198" width="48" height="38" rx="5" />
+                <!-- Col 5 -->
+                <rect x="326" y="28" width="48" height="38" rx="5" /><rect x="326" y="84" width="48" height="38" rx="5" /><rect x="326" y="142" width="48" height="38" rx="5" /><rect x="326" y="198" width="48" height="38" rx="5" />
+                <!-- Col 6 -->
+                <rect x="384" y="28" width="48" height="38" rx="5" /><rect x="384" y="84" width="48" height="38" rx="5" /><rect x="384" y="142" width="48" height="38" rx="5" /><rect x="384" y="198" width="48" height="38" rx="5" />
+              </g>
+              <text x="292" y="136" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#64748B">RANGS 2 – 8 (SUITES STANDARD)</text>
+
+              <!-- Row 10 Bulkheads (Aft Business Cabin) -->
+              <g class="cabin-row-bulkhead" data-suite="R10">
+                <rect x="530" y="28" width="54" height="38" rx="6" fill="#0A1628" stroke="#D91E2A" stroke-width="2" />
+                <rect x="530" y="84" width="54" height="38" rx="6" fill="#0A1628" stroke="#D91E2A" stroke-width="2" />
+                <rect x="530" y="142" width="54" height="38" rx="6" fill="#0A1628" stroke="#D91E2A" stroke-width="2" />
+                <rect x="530" y="198" width="54" height="38" rx="6" fill="#0A1628" stroke="#D91E2A" stroke-width="2" />
+                <text x="557" y="51" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#FFFFFF">10A</text>
+                <text x="557" y="107" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#FFFFFF">10E</text>
+                <text x="557" y="165" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#FFFFFF">10F</text>
+                <text x="557" y="221" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#FFFFFF">10L</text>
+              </g>
+
+              <!-- Standard rows aft cabin -->
+              <g fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2">
+                <rect x="596" y="28" width="48" height="38" rx="5" /><rect x="596" y="84" width="48" height="38" rx="5" /><rect x="596" y="142" width="48" height="38" rx="5" /><rect x="596" y="198" width="48" height="38" rx="5" />
+                <rect x="654" y="28" width="48" height="38" rx="5" /><rect x="654" y="84" width="48" height="38" rx="5" /><rect x="654" y="142" width="48" height="38" rx="5" /><rect x="654" y="198" width="48" height="38" rx="5" />
+                <rect x="712" y="28" width="48" height="38" rx="5" /><rect x="712" y="84" width="48" height="38" rx="5" /><rect x="712" y="142" width="48" height="38" rx="5" /><rect x="712" y="198" width="48" height="38" rx="5" />
+                <rect x="770" y="28" width="48" height="38" rx="5" /><rect x="770" y="84" width="48" height="38" rx="5" /><rect x="770" y="142" width="48" height="38" rx="5" /><rect x="770" y="198" width="48" height="38" rx="5" />
+              </g>
+              <text x="706" y="136" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#64748B">RANGS 11 – 14 (SUITES STANDARD)</text>
+
+              <!-- Edge server rack callout -->
+              <rect x="836" y="92" width="60" height="80" rx="6" fill="#1B75D0" fill-opacity="0.12" stroke="#1B75D0" stroke-width="1.5" />
+              <text x="866" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#0A1628">RACK IFE</text>
+              <text x="866" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#1B75D0">GPU EDGE</text>
+              <line x1="836" y1="132" x2="584" y2="132" stroke="#1B75D0" stroke-width="1.5" stroke-dasharray="3 3" />
+            </svg>
+          </div>
+          <p class="schematic-note">
+            Pourquoi seulement 8 suites ? Équiper les 48 sièges ajouterait ~720 kg (+75 à 100 t de kérosène/an/avion) pour un taux d'usage marginal. Concentrer le socle sur les <strong>8 bulkheads</strong> limite le surpoids fixe à ~32 kg, offre un ottoman ouvert pour le pédalier et contient le pic électrique cabine sous ~1,2 kW.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. ARCHITECTURE & CROQUIS INDUSTRIEL -->
+    <section class="section section-navy" id="architecture">
+      <div class="container">
+        <div class="section-header section-header-light">
+          <span class="section-num">02 / ARCHITECTURE DU SIÈGE PLATEFORME</span>
+          <h2>Le Socle Permanent : 4 sous-systèmes natifs</h2>
+          <p class="section-intro">
+            La pire erreur serait de créer un siège spécialisé invendable à un voyageur souhaitant dormir. Le socle universel ajoute moins de 4 kg et disparaît totalement en configuration lit plat.
+          </p>
+        </div>
+
+        <div class="sketch-showcase">
+          <figure class="sketch-figure">
+            <img src="assets/images/sketch-seat-architecture.jpg" alt="Croquis industriel éclaté du siège modulaire montrant vessies pneumatiques, matrice haptique voice-coil, silentblocs, bras AeroDock et treuils FOC" />
+            <figcaption>
+              <span class="mono-tag">CROQUIS D'INGÉNIERIE · VUE ÉCLATÉE ISOMÉTRIQUE</span>
+              Intégration mécanique des 4 sous-systèmes dans la coque composite STELIA Opera sans modifier l'encombrement lit plat (2 m).
+            </figcaption>
+          </figure>
+
+          <div class="subsystem-inspector">
+            <div class="subsystem-tabs" role="tablist" aria-label="Sous-systèmes du socle">
+              <button class="sub-tab active" role="tab" aria-selected="true" data-sub="haptique">A. Haptique Dual-Use</button>
+              <button class="sub-tab" role="tab" aria-selected="false" data-sub="aerodock">B. Console AeroDock</button>
+              <button class="sub-tab" role="tab" aria-selected="false" data-sub="footwell">C. Active Footwell</button>
+              <button class="sub-tab" role="tab" aria-selected="false" data-sub="edge">D. Écran &amp; Edge GPU</button>
+            </div>
+
+            <div class="subsystem-panel active" id="sub-haptique">
+              <div class="sub-header">
+                <h3>Système Haptique Hybride : du Massage au ButtKicker</h3>
+                <span class="spec-badge">+2,0 à 2,5 kg · 25–45 W pic</span>
+              </div>
+              <p>
+                Les vérins de mouvement type D-BOX (~40 kg, 460 W) sont exclus en aviation. L'architecture viable combine une couche confort pneumatique et une matrice électromagnétique ultra-légère isolée du plancher carbone.
+              </p>
+              <ul class="tech-list">
+                <li><strong>Couche confort (pneumatique)</strong> : micro-vessies d'air lombaires/dossier pour maintien actif et massage lent.</li>
+                <li><strong>Matrice haute définition (Voice-Coil / LRA)</strong> : 6 à 8 actionneurs à bobine mobile (principe Razer Sensa HD / Freyja) dans le dossier et sous les cuisses, plus un transducteur basse fréquence <strong>15–100 Hz</strong> sous le baquet.</li>
+                <li><strong>Découplage vibro-acoustique critique</strong> : silentblocs élastomères calibrés filtrant <strong>&gt; 20 dB sous 100 Hz</strong> pour bloquer toute transmission solidienne au plancher et aux voisins.</li>
+                <li><strong>Double usage logiciel</strong> : ondes de relaxation en mode Bien-être, ou pilotage direct par télémétrie (vibreurs, passages de rapports, décrochage) et audio-haptique 4DX.</li>
+              </ul>
+              <div class="haptic-demo-box">
+                <div class="haptic-demo-top">
+                  <span class="mono-tag">SIMULATEUR SPECTRE HAPTIQUE</span>
+                  <div class="mini-switch">
+                    <button type="button" class="haptic-mode-btn active" data-hmode="wellness">Bien-être (0,2–15 Hz)</button>
+                    <button type="button" class="haptic-mode-btn" data-hmode="sim">Sim Racing (15–100 Hz)</button>
+                  </div>
+                </div>
+                <canvas id="hapticCanvas" width="540" height="110"></canvas>
+                <div class="haptic-readout" id="hapticReadout">
+                  Mode Bien-être : Vessies pneumatiques + ondes LRA douces · Atténuation plancher : -24 dB · Conso : 12 W
+                </div>
+              </div>
+            </div>
+
+            <div class="subsystem-panel" id="sub-aerodock" hidden>
+              <div class="sub-header">
+                <h3>Console Escamotable Universelle « AeroDock »</h3>
+                <span class="spec-badge">Couple 10–15 N·m · 140 W EPR</span>
+              </div>
+              <div class="aerodock-split">
+                <img src="assets/images/mockup-aerodock-detail.jpg" alt="Macro du connecteur mécanique et magnétique AeroDock en titane et carbone" class="aerodock-thumb" />
+                <div>
+                  <p>
+                    Le bras articulé de tablette repas est remplacé par un bras rigide en alliage aluminium/carbone à double verrouillage escamoté dans la console latérale.
+                  </p>
+                  <ul class="tech-list">
+                    <li><strong>Quick-Release mécanique</strong> : platine queue d'aronde / baïonnette quart-de-tour dimensionnée pour encaisser <strong>10 à 15 N·m</strong> en torsion sans jeu.</li>
+                    <li><strong>Connecteur Blind-Mate</strong> : broches pogo magnétiques délivrant simultanément <strong>USB-C PD 3.1 EPR (100–140 W)</strong> (standard Panasonic Astrova) et bus <strong>USB4 / Ethernet 1000 Hz</strong>. Zéro câble visible.</li>
+                    <li><strong>Sécurité TTL</strong> : capteur à effet Hall relié au panneau PNC confirmant la rétraction complète avant roulage, décollage et atterrissage.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsystem-panel" id="sub-footwell" hidden>
+              <div class="sub-header">
+                <h3>Ottoman Évolutif « Active Footwell »</h3>
+                <span class="spec-badge">Rails 1m55–1m95 · 2 × 20 kg FOC</span>
+              </div>
+              <p>
+                Sous le coussin rabattable de l'ottoman des 8 suites bulkhead se dissimule un châssis utilitaire structurellement repris sur les rails siège.
+              </p>
+              <ul class="tech-list">
+                <li><strong>Platine inclinable sur rails</strong> : coulissement indexé pour gabarits de 1m55 à 1m95, points d'ancrage rapides et port data/alimentation étanche pour pédalier ou palonnier.</li>
+                <li><strong>Deux micro-moteurs FOC intégrés</strong> : inspirés de la miniaturisation <em>Unitree Pump</em> (Field-Oriented Control), deux treuils encastrés génèrent jusqu'à <strong>2 × 20 kg (40 kg)</strong> de résistance numérique sans aucun poids en fonte.</li>
+                <li><strong>Coffre certifié</strong> : volume verrouillé sous ottoman pour ranger sangles, poignées ou pédalier pliant durant les phases TTL.</li>
+              </ul>
+            </div>
+
+            <div class="subsystem-panel" id="sub-edge" hidden>
+              <div class="sub-header">
+                <h3>Écran Pantographe &amp; Calcul Déporté en Soute</h3>
+                <span class="spec-badge">4K OLED 120 Hz · &lt; 5 ms</span>
+              </div>
+              <p>
+                Loger un PC gamer de 300 W dans chaque siège est exclu (bruit, chaleur cabine, poids, maintenance). Le calcul est mutualisé et refroidi en soute avionique.
+              </p>
+              <ul class="tech-list">
+                <li><strong>Pantographe motorisé (+25 à 35 cm)</strong> : rapproche la dalle <strong>4K OLED 20" à 27" (120 Hz)</strong> pour restituer un champ de vision (FOV) immersif de cockpit.</li>
+                <li><strong>Edge Server IFE central</strong> : 2 à 4 lames serveur GPU mutualisées dans le rack soute (refroidissement avion), streamant vers les suites via fibre/Ethernet interne (<strong>&lt; 5 ms</strong>).</li>
+                <li><strong>BYOD &amp; Starlink</strong> : entrée USB-C DisplayPort Alt-Mode sur console pour PC/console/casque XR personnel, plus cloud gaming via Starlink.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. MOCKUP INTERACTIF 6-EN-1 -->
+    <section class="section section-paper" id="configurateur">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">03 / MOCKUP INTERACTIF · CATALOGUE DES USAGES</span>
+          <h2>Un châssis unique, 6 configurations à bord</h2>
+          <p class="section-intro">
+            Sélectionnez un module ci-dessous pour inspecter le rendu cabine, la configuration mécanique du siège (pantographe, AeroDock, ottoman) et la télémétrie électrique en temps réel.
+          </p>
+        </div>
+
+        <div class="mode-selector" role="tablist" aria-label="Modes de la suite">
+          <button class="mode-btn active" data-mode="simracing" role="tab" aria-selected="true">
+            <span class="mode-code">01</span>
+            <span>Sim Racing · Alpine</span>
+          </button>
+          <button class="mode-btn" data-mode="flightsim" role="tab" aria-selected="false">
+            <span class="mode-code">02</span>
+            <span>Flight Sim · Airbus</span>
+          </button>
+          <button class="mode-btn" data-mode="gym" role="tab" aria-selected="false">
+            <span class="mode-code">03</span>
+            <span>Digital Gym · FOC</span>
+          </button>
+          <button class="mode-btn" data-mode="xr" role="tab" aria-selected="false">
+            <span class="mode-code">04</span>
+            <span>Gaming AAA &amp; XR</span>
+          </button>
+          <button class="mode-btn" data-mode="workstation" role="tab" aria-selected="false">
+            <span class="mode-code">05</span>
+            <span>Executive Studio</span>
+          </button>
+          <button class="mode-btn" data-mode="wellness" role="tab" aria-selected="false">
+            <span class="mode-code">06</span>
+            <span>Récupération &amp; 4DX</span>
+          </button>
+        </div>
+
+        <div class="mockup-stage">
+          <!-- Left: Photo + Live Seat Vector Overlay -->
+          <div class="mockup-visual-col">
+            <div class="mockup-image-frame">
+              <img id="modeImg" src="assets/images/hero-sim-suite.jpg" alt="Configuration active de la suite Business" />
+              <div class="mockup-hud-bar">
+                <span id="modePartnerTag" class="mono-tag">PARTENARIAT CIBLE : ALPINE F1 TEAM</span>
+                <span id="modePriceTag" class="price-pill">180 – 250 € / vol</span>
+              </div>
+            </div>
+
+            <!-- Interactive Live Side-Profile Seat Mockup SVG -->
+            <div class="seat-kinematic-card">
+              <div class="kinematic-head">
+                <span class="mono-tag">CINÉMATIQUE DU SIÈGE EN TEMPS RÉEL</span>
+                <span id="kinematicStateLabel" class="mono-tag state-active">AERO-DOCK VERROUILLÉ · PANTOGRAPHE +32 CM</span>
+              </div>
+              <svg id="seatMockupSvg" viewBox="0 0 640 210" class="kinematic-svg" aria-label="Mockup vectoriel interactif de la configuration mécanique du siège">
+                <!-- Floor Track -->
+                <line x1="30" y1="184" x2="610" y2="184" stroke="#94A3B8" stroke-width="2" />
+                <text x="36" y="199" font-family="IBM Plex Mono, monospace" font-size="9" fill="#64748B">PLANCHER CARBONE A350 (SILENTBLOCS -20 dB)</text>
+
+                <!-- Elastomeric isolators -->
+                <rect x="370" y="172" width="18" height="12" rx="2" fill="#D91E2A" />
+                <rect x="495" y="172" width="18" height="12" rx="2" fill="#D91E2A" />
+
+                <!-- Seat Shell & Cushion -->
+                <path d="M365,170 L535,170 L560,42 C562,32 552,26 542,28 L525,32 L495,128 L365,134 Z" fill="#0A1628" stroke="#1E293B" stroke-width="2" />
+                <!-- Haptic Matrix Indicators -->
+                <g id="svgHapticDots" fill="#1B75D0">
+                  <circle cx="516" cy="64" r="4" /><circle cx="510" cy="82" r="4" /><circle cx="504" cy="100" r="4" />
+                  <circle cx="400" cy="138" r="4" /><circle cx="430" cy="138" r="4" /><circle cx="460" cy="138" r="4" />
+                </g>
+
+                <!-- Ottoman & Active Footwell -->
+                <rect x="65" y="128" width="120" height="44" rx="5" fill="#1E293B" />
+                <rect x="75" y="172" width="100" height="12" rx="2" fill="#334155" />
+                <!-- Footwell Accessory Group -->
+                <g id="svgFootwellAcc">
+                  <path d="M105,126 L130,96 L142,96 L124,126 Z" fill="#CBD5E1" stroke="#0A1628" stroke-width="1.5" />
+                  <path d="M132,126 L154,102 L164,102 L146,126 Z" fill="#94A3B8" stroke="#0A1628" stroke-width="1.5" />
+                </g>
+
+                <!-- Bulkhead Wall + Pantograph Screen -->
+                <rect x="55" y="24" width="14" height="158" rx="3" fill="#334155" />
+                <g id="svgPantographGroup" transform="translate(55, 0)">
+                  <line x1="14" y1="74" x2="64" y2="62" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" />
+                  <rect x="64" y="34" width="8" height="62" rx="2" fill="#0A1628" stroke="#1B75D0" stroke-width="1.5" />
+                  <text x="68" y="26" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#0A1628" id="svgScreenDist">4K OLED +32 cm</text>
+                </g>
+
+                <!-- AeroDock Arm + Module -->
+                <g id="svgAeroDockGroup">
+                  <path d="M372,146 L310,96 L282,96" fill="none" stroke="#64748B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="282" cy="96" r="6" fill="#10B981" />
+                  <!-- Steering wheel / throttle / dual screen icon -->
+                  <rect id="svgDockModule" x="248" y="74" width="32" height="42" rx="4" fill="#0A1628" stroke="#D91E2A" stroke-width="2" />
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right: Technical Spec Sheet for Active Mode -->
+          <div class="mockup-spec-col">
+            <span class="mono-tag" id="modeCategory">SIMULATION AUTOMOBILE</span>
+            <h3 id="modeTitle">Sim Racing — Partenariat Air France × Alpine</h3>
+            <p id="modeDesc" class="mode-desc"></p>
+
+            <div class="mode-metrics-grid">
+              <div class="metric-cell">
+                <span>Masse kit amovible</span>
+                <strong id="modeMass">6,5 – 7,5 kg</strong>
+              </div>
+              <div class="metric-cell">
+                <span>Puissance pic totale</span>
+                <strong id="modePower">150 W</strong>
+              </div>
+              <div class="metric-cell">
+                <span>Faisabilité technique</span>
+                <strong id="modeFeasibility">Moyenne-Élevée</strong>
+              </div>
+              <div class="metric-cell">
+                <span>Friction cabine</span>
+                <strong id="modeFriction">Moyenne (amortie)</strong>
+              </div>
+            </div>
+
+            <div class="power-budget-widget">
+              <div class="pb-header">
+                <span>Enveloppe électrique suite (vs 140 W PD 3.1 + Load Shedding)</span>
+                <strong id="modeWattLabel">150 W / 160 W max</strong>
+              </div>
+              <div class="pb-track">
+                <div class="pb-fill" id="modeWattBar" style="width: 93%"></div>
+              </div>
+            </div>
+
+            <div class="mode-details-block">
+              <h4>Matériel embarqué &amp; Expérience signature</h4>
+              <ul id="modeBullets" class="tech-list tech-list-dark"></ul>
+            </div>
+
+            <div class="ife-preview-strip">
+              <span class="mono-tag">INTERFACE IFE CABINE</span>
+              <p id="modeIfeText">Grand Prix AF274 Paris–Tokyo : Télémétrie live, course multijoueur LAN entre les 8 suites bulkhead.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. SCHÉMAS TECHNIQUES AVIONIQUES & CRASH 16G -->
+    <section class="section section-alt" id="schemas">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">04 / SCHÉMAS D'INGÉNIERIE &amp; INTÉGRATION AVION</span>
+          <h2>Architecture électrique, Edge soute &amp; Cinématique 16G</h2>
+          <p class="section-intro">
+            Deux schémas système démontrant comment le système respecte le budget électrique de l'A350, l'isolation MEL (No-Go) et l'enveloppe de choc tête CS-25.562.
+          </p>
+        </div>
+
+        <div class="schemas-grid">
+          <!-- Schema 1: Avionics Power & Data Bus -->
+          <div class="schema-card">
+            <div class="schema-top">
+              <div>
+                <span class="mono-tag">SCHÉMA 01 · ARCHITECTURE RÉSEAU &amp; PUISSANCE</span>
+                <h3>Bus Soute → 8 Suites &amp; Gestion de Défaillance</h3>
+              </div>
+              <div class="pill-switch" role="group" aria-label="État du réseau avion">
+                <button type="button" class="net-btn active" data-net="cruise">Croisière</button>
+                <button type="button" class="net-btn" data-net="night">Mode Nuit PNC</button>
+                <button type="button" class="net-btn" data-net="mel">Panne / Isolation MEL</button>
+              </div>
+            </div>
+
+            <div class="svg-scroll-wrap">
+              <svg viewBox="0 0 640 320" class="schema-svg" role="img" aria-label="Schéma électrique et réseau fibre entre rack soute et suite bulkhead">
+                <!-- Avionics Bay -->
+                <rect x="14" y="20" width="188" height="278" rx="8" fill="#0A1628" />
+                <text x="26" y="46" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#93C5FD">SOUTE AVIONIQUE (IFE)</text>
+                <rect x="26" y="62" width="164" height="60" rx="4" fill="#17253B" stroke="#1B75D0" stroke-width="1.2" />
+                <text x="34" y="82" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#FFFFFF">2–4 Lames GPU Edge</text>
+                <text x="34" y="98" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#94A3B8">Refroidissement soute</text>
+                <text x="34" y="112" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#10B981">Latence réseau &lt; 5 ms</text>
+
+                <rect x="26" y="136" width="164" height="54" rx="4" fill="#17253B" stroke="#475569" stroke-width="1" />
+                <text x="34" y="156" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#FFFFFF">Starlink Aero Link</text>
+                <text x="34" y="173" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#94A3B8">Cloud + METAR temps réel</text>
+
+                <rect x="26" y="204" width="164" height="72" rx="4" fill="#17253B" stroke="#D91E2A" stroke-width="1.2" />
+                <text x="34" y="224" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#FFFFFF">Bus Puissance 8 Suites</text>
+                <text x="34" y="241" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#FCA5A5">Total max : ~1,2 kW</text>
+                <text x="34" y="256" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#94A3B8">Load Shedding actif</text>
+
+                <!-- Fiber & Power Lines -->
+                <path id="netFiberLine" d="M202,92 L276,92" stroke="#1B75D0" stroke-width="3" />
+                <path id="netPowerLine" d="M202,240 L276,240" stroke="#D91E2A" stroke-width="3" />
+                <text x="239" y="82" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#1B75D0">FIBRE 10G</text>
+                <text x="239" y="230" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#D91E2A">140W/SUITE</text>
+
+                <!-- Suite Isolation Breaker -->
+                <rect x="276" y="34" width="350" height="250" rx="8" fill="#FFFFFF" stroke="#0A1628" stroke-width="1.8" />
+                <text x="292" y="58" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#0A1628">SUITE BULKHEAD (ARCHITECTURE ISOLÉE MEL)</text>
+
+                <!-- Isolation Block -->
+                <rect id="netBreakerBox" x="292" y="74" width="154" height="68" rx="5" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5" />
+                <text x="300" y="94" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#065F46" id="netBreakerTitle">RELAIS ISOLATION ACTIF</text>
+                <text x="300" y="111" font-family="IBM Plex Mono, monospace" font-size="8" fill="#047857" id="netBreakerSub1">Siège lit plat indépendant</text>
+                <text x="300" y="126" font-family="IBM Plex Mono, monospace" font-size="8" fill="#047857" id="netBreakerSub2">Zéro impact MEL (No-Go)</text>
+
+                <!-- Supercapacitor Block -->
+                <rect x="292" y="158" width="154" height="64" rx="5" fill="#F8FAFC" stroke="#64748B" stroke-width="1.2" />
+                <text x="300" y="178" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#0A1628">SUPERCONDENSATEURS</text>
+                <text x="300" y="195" font-family="IBM Plex Mono, monospace" font-size="8" fill="#475569">Zéro batterie Li-ion</text>
+                <text x="300" y="210" font-family="IBM Plex Mono, monospace" font-size="8" fill="#475569">Lissage pics couple 150W</text>
+
+                <!-- Endpoints -->
+                <rect x="460" y="74" width="152" height="46" rx="5" fill="#F1F5F9" stroke="#1B75D0" stroke-width="1.2" />
+                <text x="468" y="93" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#0A1628">ÉCRAN 4K OLED 120Hz</text>
+                <text x="468" y="109" font-family="IBM Plex Mono, monospace" font-size="8" fill="#475569">40 W · DP Alt-Mode</text>
+
+                <rect x="460" y="130" width="152" height="46" rx="5" fill="#F1F5F9" stroke="#0A1628" stroke-width="1.2" />
+                <text x="468" y="149" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#0A1628">AERODOCK BLIND-MATE</text>
+                <text x="468" y="165" font-family="IBM Plex Mono, monospace" font-size="8" fill="#475569">60–85 W DD · Filtre EMI</text>
+
+                <rect id="netHapticBox" x="460" y="186" width="152" height="46" rx="5" fill="#F1F5F9" stroke="#D91E2A" stroke-width="1.2" />
+                <text x="468" y="205" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#0A1628">HAPTIQUE + TREUILS FOC</text>
+                <text x="468" y="221" font-family="IBM Plex Mono, monospace" font-size="8" fill="#475569" id="netHapticSub">25–45 W · 15–100 Hz</text>
+
+                <text x="292" y="262" font-family="IBM Plex Mono, monospace" font-size="8" fill="#64748B" id="netFooterStatus">STATUT : CROISIÈRE FL390 · Canaux nominaux · Casque actif</text>
+              </svg>
+            </div>
+            <p class="schema-caption" id="netCaption">
+              <strong>En croisière :</strong> Les lames GPU en soute calculent la simulation à &lt; 5 ms. Des supercondensateurs certifiés absorbent les pics de couple du moteur Direct Drive sans jamais recourir aux batteries Lithium-ion.
+            </p>
+          </div>
+
+          <!-- Schema 2: 16G Crash Envelope & TTL -->
+          <div class="schema-card">
+            <div class="schema-top">
+              <div>
+                <span class="mono-tag">SCHÉMA 02 · CERTIFICATION EASA CS-25.562</span>
+                <h3>Enveloppe Choc Tête (HIC) &amp; Verrouillage TTL</h3>
+              </div>
+              <div class="pill-switch" role="group" aria-label="Phase de vol">
+                <button type="button" class="ttl-btn active" data-ttl="ttl">Phase TTL (Sol / Décollage)</button>
+                <button type="button" class="ttl-btn" data-ttl="cruise">Croisière (Modulaire)</button>
+              </div>
+            </div>
+
+            <div class="svg-scroll-wrap">
+              <svg viewBox="0 0 640 320" class="schema-svg" role="img" aria-label="Schéma d'enveloppe crash 16G comparant la phase TTL rétractée et la phase croisière déployée">
+                <!-- Grid / Datum -->
+                <rect x="18" y="24" width="604" height="272" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+                <line x1="40" y1="262" x2="600" y2="262" stroke="#0A1628" stroke-width="2" />
+
+                <!-- Head Strike Envelope Arc -->
+                <path d="M440,150 A185,185 0 0,0 230,72 L230,200 L440,200 Z" fill="#D91E2A" fill-opacity="0.09" stroke="#D91E2A" stroke-width="1.5" stroke-dasharray="5 4" />
+                <text x="330" y="56" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#D91E2A">ZONE CRITIQUE HIC / HEAD STRIKE ENVELOPE (16G)</text>
+
+                <!-- Seat and Passenger Silhouette -->
+                <path d="M430,250 L545,250 L565,105 L535,100 L512,210 L430,215 Z" fill="#0A1628" />
+                <!-- Passenger head & torso schematic -->
+                <circle cx="515" cy="115" r="18" fill="#CBD5E1" stroke="#0A1628" stroke-width="1.5" />
+                <path d="M510,135 L490,210 L415,212 L385,254" fill="none" stroke="#64748B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+
+                <!-- Ottoman Certified Locker -->
+                <rect x="85" y="196" width="120" height="66" rx="4" fill="#1E293B" />
+                <text x="145" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#FFFFFF">COFFRE OTTOMAN</text>
+                <text x="145" y="238" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#10B981" id="ttlLockerText">KIT VERROUILLÉ 16G</text>
+
+                <!-- Bulkhead & Screen -->
+                <rect x="70" y="55" width="14" height="207" fill="#334155" />
+                <g id="ttlScreenGroup" transform="translate(0,0)">
+                  <rect x="88" y="95" width="10" height="72" rx="2" fill="#0A1628" stroke="#1B75D0" stroke-width="1.5" />
+                  <text x="93" y="86" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#0A1628" id="ttlScreenLabel">Écran TTL</text>
+                </g>
+
+                <!-- AeroDock Arm Retracted vs Deployed -->
+                <g id="ttlDockStowed">
+                  <rect x="445" y="195" width="58" height="14" rx="3" fill="#10B981" />
+                  <text x="474" y="186" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#065F46">HALL TTL : OK</text>
+                </g>
+                <g id="ttlDockDeployed" opacity="0">
+                  <line x1="445" y1="205" x2="365" y2="155" stroke="#0A1628" stroke-width="6" stroke-linecap="round" />
+                  <rect x="335" y="130" width="34" height="44" rx="4" fill="#0A1628" stroke="#D91E2A" stroke-width="2" />
+                  <text x="352" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#D91E2A">AERODOCK DÉPLOYÉ</text>
+                </g>
+
+                <!-- Status Banner -->
+                <rect x="34" y="270" width="572" height="20" rx="3" fill="#0A1628" />
+                <text x="46" y="284" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#10B981" id="ttlStatusBar">CONFORMITÉ CS-25.562 : ZONE HIC LIBRE · CAPTEUR HALL VERT AU PANNEAU PNC</text>
+              </svg>
+            </div>
+            <p class="schema-caption" id="ttlCaption">
+              <strong>En phase TTL (Taxi, Take-Off, Landing) :</strong> Aucun accessoire n'est toléré dans la zone d'impact tête. Le bras AeroDock est escamoté (voyant vert PNC) et le kit est verrouillé dans la penderie ou le coffre sous ottoman certifié 16G.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. LES 6 VERROUS CRITIQUES -->
+    <section class="section section-paper" id="certification">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">05 / INGÉNIERIE RÉGLEMENTAIRE</span>
+          <h2>Les 6 verrous critiques &amp; parades techniques</h2>
+          <p class="section-intro">
+            En aéronautique civile, une innovation échoue sur un seul paragraphe de certification. Chaque contrainte physique ou réglementaire possède ici une réponse industrielle éprouvée.
+          </p>
+        </div>
+
+        <div class="locks-grid">
+          <article class="lock-card">
+            <div class="lock-top">
+              <span class="mono-tag">VERROU 01 · CS-25.562 / .853</span>
+              <span class="lock-severity">CRITIQUE</span>
+            </div>
+            <h3>Crash 16G, HIC &amp; Feu/Fumée</h3>
+            <p class="lock-req"><strong>Exigence :</strong> Tout objet dans la <em>Head Strike Envelope</em> est proscrit. Modifier les mousses d'assise impose une recertification dynamique 14G vertical et feu/fumée.</p>
+            <p class="lock-sol"><strong>Parade :</strong> Interdiction absolue de module monté en TTL. Capteurs à effet Hall sur panneau PNC et rangement obligatoire en penderie individuelle ou coffre sous ottoman verrouillé.</p>
+          </article>
+
+          <article class="lock-card">
+            <div class="lock-top">
+              <span class="mono-tag">VERROU 02 · RTCA DO-160G</span>
+              <span class="lock-severity">CRITIQUE</span>
+            </div>
+            <h3>Électromagnétisme &amp; Zéro Li-ion</h3>
+            <p class="lock-req"><strong>Exigence :</strong> Qualification RF/EMI Section 21 (EUROCAE ED-14) pour les moteurs électriques et prévention de tout emballement thermique de batterie lithium.</p>
+            <p class="lock-sol"><strong>Parade :</strong> Zéro batterie Li-ion dans les kits : alimentation 100 % filaire via le siège avec supercondensateurs certifiés pour absorber les pics de couple + blindage EMI strict sur les moteurs Direct Drive / FOC.</p>
+          </article>
+
+          <article class="lock-card">
+            <div class="lock-top">
+              <span class="mono-tag">VERROU 03 · PUISSANCE</span>
+              <span class="lock-severity">ÉLEVÉ</span>
+            </div>
+            <h3>Budget électrique avion</h3>
+            <p class="lock-req"><strong>Exigence :</strong> Une prise siège plafonne à 75–125 W AC (140 W en PD 3.1 EPR), alors qu'un kit Sim Racing complet (DD 85 W + haptique 35 W + écran 40 W) atteint ~160 W en pic.</p>
+            <p class="lock-sol"><strong>Parade :</strong> Limitation à 8 suites bulkhead (~1,2 kW max au total, négligeable sur A350/B777) et <em>Load Shedding</em> dynamique bridant le couple pic si besoin.</p>
+          </article>
+
+          <article class="lock-card">
+            <div class="lock-top">
+              <span class="mono-tag">VERROU 04 · CONFORT CABINE</span>
+              <span class="lock-severity">ÉLEVÉ</span>
+            </div>
+            <h3>Acoustique &amp; Vibrations solidiennes</h3>
+            <p class="lock-req"><strong>Exigence :</strong> Un pédalier qui claque ou un transducteur mal isolé réveillent toute la cabine Business sur un vol de nuit Paris–Tokyo.</p>
+            <p class="lock-sol"><strong>Parade :</strong> Direct Drive sans engrenages (silencieux), butées silicone sur pédales, découplage élastomère &gt; 20 dB sous 100 Hz, et <strong>Mode Nuit PNC</strong> plafonnant l'haptique.</p>
+          </article>
+
+          <article class="lock-card">
+            <div class="lock-top">
+              <span class="mono-tag">VERROU 05 · CARBURANT</span>
+              <span class="lock-severity">ÉCONOMIQUE</span>
+            </div>
+            <h3>Poids embarqué &amp; Pénalité kérosène</h3>
+            <p class="lock-req"><strong>Exigence :</strong> 1 kg fixe brûle 0,02–0,04 kg/1000 km (~100–140 kg/an sur A350). Équiper 48 sièges à +15 kg coûterait 75 à 100 tonnes de kérosène/an/avion.</p>
+            <p class="lock-sol"><strong>Parade :</strong> Socle ultra-léger (+3,5 à 4 kg) sur les 8 bulkheads uniquement. Kits lourds (~6–7 kg) chargés à bord uniquement sur pré-réservation, comme les repas spéciaux.</p>
+          </article>
+
+          <article class="lock-card">
+            <div class="lock-top">
+              <span class="mono-tag">VERROU 06 · OPÉRATIONS</span>
+              <span class="lock-severity">OPÉRATIONNEL</span>
+            </div>
+            <h3>Escale 2 h, Hygiène &amp; MEL (No-Go)</h3>
+            <p class="lock-req"><strong>Exigence :</strong> Escale courte (~2 h), charge de travail PNC, désinfection des volants et risque qu'une panne classe le siège INOP sur la MEL.</p>
+            <p class="lock-sol"><strong>Parade :</strong> Clipsage <em>Click-and-Lock</em> &lt; 30 s par le passager (LED verte + tuto IFE). Isolation électrique complète : une panne dock/haptique n'empêche jamais la vente du siège.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. TABLEAU COMPARATIF, FEUILLE DE ROUTE & ROI -->
+    <section class="section section-navy" id="roi">
+      <div class="container">
+        <div class="section-header section-header-light">
+          <span class="section-num">06 / MODÈLE ÉCONOMIQUE &amp; DÉPLOIEMENT</span>
+          <h2>Tableau comparatif, Feuille de route &amp; Simulateur ROI</h2>
+          <p class="section-intro">
+            L'équation économique repose sur le faible Capex ciblé sur 8 suites et un revenu ancillaire de ~330 000 €/an/avion, renforcé par le co-financement de marques partenaires.
+          </p>
+        </div>
+
+        <!-- Comparative Table -->
+        <div class="table-card">
+          <div class="table-head-bar">
+            <span class="mono-tag">SYNTHÈSE TECHNIQUE &amp; COMMERCIALE DES 6 MODULES</span>
+            <span class="mono-tag">CIBLE : A350-900 (8 SUITES BULKHEAD)</span>
+          </div>
+          <div class="table-scroll">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Module / Option</th>
+                  <th>Masse du kit amovible</th>
+                  <th>Puissance pic (avec socle)</th>
+                  <th>Faisabilité technique</th>
+                  <th>Friction cabine</th>
+                  <th>Prix option estimé / vol</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Wellness / Cinéma 4DX</strong></td>
+                  <td>0 kg (natif) ou 1,5 kg (pressothérapie)</td>
+                  <td>40 – 60 W</td>
+                  <td><span class="badge-ok">Très élevée</span></td>
+                  <td>Nulle</td>
+                  <td class="num">80 – 120 €</td>
+                </tr>
+                <tr>
+                  <td><strong>Pro Workstation (Dual Screen)</strong></td>
+                  <td>1,2 kg</td>
+                  <td>80 W</td>
+                  <td><span class="badge-ok">Très élevée</span></td>
+                  <td>Très faible</td>
+                  <td class="num">70 – 100 €</td>
+                </tr>
+                <tr>
+                  <td><strong>Gaming AAA / Casque XR</strong></td>
+                  <td>0,8 kg</td>
+                  <td>90 W</td>
+                  <td><span class="badge-good">Élevée</span></td>
+                  <td>Très faible</td>
+                  <td class="num">90 – 130 €</td>
+                </tr>
+                <tr>
+                  <td><strong>Flight Sim (Sidestick + Palonnier)</strong></td>
+                  <td>4,5 kg</td>
+                  <td>80 W</td>
+                  <td><span class="badge-good">Élevée</span></td>
+                  <td>Faible</td>
+                  <td class="num">150 – 220 €</td>
+                </tr>
+                <tr>
+                  <td><strong>Sim Racing (Direct Drive + Pédalier)</strong></td>
+                  <td>6,5 – 7,5 kg</td>
+                  <td>150 W</td>
+                  <td><span class="badge-mid">Moyenne-Élevée</span></td>
+                  <td>Moyenne (à amortir)</td>
+                  <td class="num">180 – 250 €</td>
+                </tr>
+                <tr>
+                  <td><strong>Digital Gym (Résistance FOC)</strong></td>
+                  <td>1,5 kg (poignées) + 3 kg fixes</td>
+                  <td>120 W (pics courts)</td>
+                  <td><span class="badge-mid">Moyenne</span></td>
+                  <td>Moyenne (sudation)</td>
+                  <td class="num">60 – 100 €</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Interactive ROI Simulator -->
+        <div class="roi-simulator">
+          <div class="roi-controls">
+            <span class="mono-tag">SIMULATEUR FINANCIER INTERACTIF · HYPOTHÈSE 8 SUITES / AVION</span>
+            <h3>Calculez la rentabilité flotte (base 330 secteurs A/R par an)</h3>
+
+            <div class="slider-group">
+              <label for="roiPlanes">Nombre d'A350-900 équipés <strong id="valPlanes">5 avions</strong></label>
+              <input id="roiPlanes" type="range" min="1" max="20" step="1" value="5" />
+            </div>
+
+            <div class="slider-group">
+              <label for="roiAttach">Taux d'attachement sur les 8 suites <strong id="valAttach">45 %</strong></label>
+              <input id="roiAttach" type="range" min="15" max="80" step="1" value="45" />
+            </div>
+
+            <div class="slider-group">
+              <label for="roiBasket">Panier moyen option / vol <strong id="valBasket">140 €</strong></label>
+              <input id="roiBasket" type="range" min="70" max="230" step="5" value="140" />
+            </div>
+
+            <div class="slider-group">
+              <label for="roiCapex">Capex par appareil (sièges + kits + Edge + STC) <strong id="valCapex">375 000 €</strong></label>
+              <input id="roiCapex" type="range" min="300000" max="450000" step="15000" value="375000" />
+            </div>
+
+            <p class="roi-footnote">
+              Hypothèses constantes de l'étude : 2 secteurs long-courriers/jour × 330 jours/an (5 280 vols suite/an/avion) ; masse embarquée totale ~52 kg (32 kg fixes + ~20 kg kits pré-réservés) générant ~7 000 €/an/avion de surcoût kérosène.
+            </p>
+          </div>
+
+          <div class="roi-results">
+            <div class="roi-kpi-grid">
+              <div class="roi-kpi highlight">
+                <span>Revenu ancillaire / avion / an</span>
+                <strong id="outRevPlane">332 640 €</strong>
+                <small id="outRevFleet">1,66 M€ sur la sous-flotte</small>
+              </div>
+              <div class="roi-kpi">
+                <span>Temps d'amortissement (Payback)</span>
+                <strong id="outPayback">13,8 mois</strong>
+                <small>Hors co-financement marques</small>
+              </div>
+              <div class="roi-kpi">
+                <span>Surcoût kérosène / avion / an</span>
+                <strong id="outFuelCost">~7 000 €</strong>
+                <small>vs ~85 t/an si 48 sièges équipés</small>
+              </div>
+              <div class="roi-kpi">
+                <span>Marge brute annuelle (flotte)</span>
+                <strong id="outNetFleet">1,63 M€</strong>
+                <small>Avant maintenance/nettoyage sol</small>
+              </div>
+            </div>
+
+            <div class="sponsor-callout">
+              <span class="mono-tag">LEVIER BRAND SPONSORSHIP</span>
+              <p>
+                L'association avec des marques françaises et européennes emblématiques (<strong>Alpine</strong>, <strong>Airbus</strong>, <strong>Focal / Devialet</strong>, maisons de bien-être) pour exposer une vitrine physique interactive face à une audience CSP+ captive pendant 10 à 14 heures permet de co-financer une part substantielle de la R&amp;D initiale.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Phase Roadmap -->
+        <div class="roadmap-wrap">
+          <span class="mono-tag">FEUILLE DE ROUTE DE DÉPLOIEMENT EN 3 PHASES</span>
+          <div class="roadmap-grid">
+            <article class="phase-card">
+              <span class="phase-time">PHASE 1 · 18–24 MOIS</span>
+              <h3>Pilote sur 5 à 10 Airbus A350-900</h3>
+              <p>
+                Équipement des 8 suites bulkhead uniquement sur les routes ultra-long-courriers à forte clientèle tech et business : <strong>Tokyo-Haneda, Singapour, Los Angeles, Séoul, New York</strong>. Certification ciblée via <em>Supplemental Type Certificate</em> (STC).
+              </p>
+            </article>
+
+            <article class="phase-card">
+              <span class="phase-time">PHASE 2 · 3–5 ANS</span>
+              <h3>Intégration native « Next-Gen Business »</h3>
+              <p>
+                Co-développement du socle (Haptique + AeroDock + Active Footwell) dès la conception avec <strong>STELIA Aerospace</strong> ou <strong>Safran Seats</strong> pour mutualiser les essais crash 16G initiaux avec des partenaires français (Alpine, Airbus, Focal).
+              </p>
+            </article>
+
+            <article class="phase-card">
+              <span class="phase-time">PHASE 3 · ÉCOSYSTÈME OUVERT</span>
+              <h3>Expérience « Salon-to-Seat » (T2E)</h3>
+              <p>
+                Un passager <strong>Flying Blue Platinum / Ultimate</strong> retire sa mallette modulaire personnalisée (kit double écran, casque XR, contrôleur calibré) au salon Air France du Terminal 2E avant d'embarquer, et la dépose à l'arrivée.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Air France × Alpine — Seat-as-a-Platform (SAAP-2026)</strong>
+        <p>Dossier d'architecture cabine, certification aéronautique EASA CS-25 / DO-160G et modélisation économique.</p>
+      </div>
+      <div class="footer-meta">
+        <span>Flotte cible : Airbus A350-900 &amp; Boeing 777-300ER</span>
+        <a href="#top">Haut de page ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
